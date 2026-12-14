@@ -25,7 +25,7 @@ export default function App(){
   try{const d=await api(path,undefined,{method:'POST',body:JSON.stringify(payload)});if(d.token){localStorage.setItem('linkup_token',d.token);setToken(d.token);setUser(d.user);}else{setNotice(d.message);setMode('login');}}
   catch(x:any){setError(x.message);}finally{setBusy(false);}
  }
- if(token&&user)return user.role==='admin'?<Admin user={user} token={token} signout={signout}/>:<Community user={user} token={token} signout={signout}/>;
+ if(token&&user)return <Community user={user} token={token} signout={signout}/>;
  if(!location.pathname.startsWith('/login')&&!location.pathname.startsWith('/signup')) return <PublicHome onAuth={(m)=>{setMode(m);history.pushState({},'',m==='signup'?'/signup':'/login');window.dispatchEvent(new PopStateEvent('popstate'));}}/>;
  return <main className="auth"><header className="top"><Brand/><span className="link">UNIVERSITY COMMUNITY</span></header>
  <section className="auth-grid"><div className="intro"><span className="eyebrow"><i/> THE UNIVERSITY NETWORK</span><h1>Where your<br/><em>campus connects.</em></h1><p>A shared space for ideas, research, opportunity and the people shaping tomorrow.</p><div className="benefits"><div><Users/><span><b>One community</b><small>Students, professors and university staff together.</small></span></div><div><BookOpen/><span><b>Knowledge in motion</b><small>Share projects, research and campus updates.</small></span></div><div><ShieldCheck/><span><b>Trusted access</b><small>Role-aware accounts with university verification.</small></span></div></div></div>
@@ -46,7 +46,12 @@ export default function App(){
 function PublicHome({onAuth}: {onAuth:(mode:'login'|'signup')=>void}) {
  const [posts,setPosts]=useState<Post[]>([]);
  const [error,setError]=useState('');
- useEffect(()=>{api('/posts').then(d=>setPosts(d.posts||[])).catch(e=>setError('Community feed is temporarily unavailable.'));},[]);
+ const samplePosts:Post[]=[
+  {_id:'sample-1',body:'Welcome to LINKUP — a shared space for students, professors and university staff. Introduce yourself and share what you are working on this semester!',category:'Community',likes:['1','2','3'],comments:[{}],author:{fullName:'LINKUP Community Team',role:'staff',department:'University Relations'},createdAt:'2026-12-10T09:00:00.000Z'},
+  {_id:'sample-2',body:'Our student research circle is looking for collaborators interested in AI, sustainable technology and social impact. Share your interests and connect with fellow researchers.',category:'Academic',likes:['1','2'],comments:[{},{}],author:{fullName:'Dr. Meena Krishnan',role:'professor',department:'Computer Science'},createdAt:'2026-12-09T11:30:00.000Z'},
+  {_id:'sample-3',body:'Project showcase tip: add a short description, your role, the tools you used and one thing you learned. Your campus network can help your work reach the right people.',category:'Project',likes:['1'],comments:[],author:{fullName:'Arun Kumar',role:'student',department:'Information Technology'},createdAt:'2026-12-08T14:15:00.000Z'}
+ ];
+ useEffect(()=>{api('/posts').then(d=>setPosts(d.posts?.length?d.posts:samplePosts)).catch(()=>setPosts(samplePosts));},[]);
  const opportunities=[{title:'Student Research Assistant',org:'University Research Centre',type:'Part-time'},{title:'Frontend Developer Intern',org:'Campus Innovation Lab',type:'Internship'},{title:'Administrative Assistant',org:'University Office',type:'Full-time'}];
  const gate=()=>onAuth('login');
  return <div className="shell">
