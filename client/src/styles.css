@@ -45,3 +45,8 @@
  .mobile-nav svg{width:21px;height:21px}.mobile-nav button.active{color:#8fe8dc}
  .rail{display:none}
 }
+
+/* Official LINKUP glass-hand logo */
+.brand{gap:11px}.brand img{width:38px!important;height:46px!important;object-fit:contain!important;border-radius:0!important;filter:drop-shadow(0 3px 10px #4de6d955)}
+.bar .brand img{width:34px!important;height:42px!important}
+@media(max-width:760px){.brand img{width:35px!important;height:43px!important}.bar .brand img{width:32px!important;height:39px!important}}
