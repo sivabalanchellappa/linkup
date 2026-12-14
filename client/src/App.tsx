@@ -12,8 +12,8 @@ async function api(path:string, token?:string, init:RequestInit={}) {
 export default function App(){
  const [token,setToken]=useState(localStorage.getItem('linkup_token')||'');
  const [user,setUser]=useState<User|null>(null);
- const [admin,setAdmin]=useState(location.pathname.startsWith('/admin'));
- const [mode,setMode]=useState<'login'|'signup'>('login');
+ const [admin]=useState(location.pathname.startsWith('/admin'));
+ const [mode,setMode]=useState<'login'|'signup'>(location.pathname.endsWith('/signup')?'signup':'login');
  const [role,setRole]=useState<Role>('student');
  const [error,setError]=useState(''); const [notice,setNotice]=useState(''); const [busy,setBusy]=useState(false);
  useEffect(()=>{if(token)api('/auth/me',token).then(d=>setUser(d.user)).catch(()=>{localStorage.removeItem('linkup_token');setToken('');});},[token]);
@@ -28,7 +28,7 @@ export default function App(){
   catch(x:any){setError(x.message);}finally{setBusy(false);}
  }
  if(token&&user)return user.role==='admin'?<Admin user={user} token={token} signout={signout}/>:<Community user={user} token={token} signout={signout}/>;
- return <main className="auth"><header className="top"><Brand/><button className="link" onClick={()=>{history.pushState({},'',admin?'/':'/admin');setAdmin(!admin);setMode('login');setError('');}}>{admin?'University portal':'Admin portal'} <ArrowRight size={15}/></button></header>
+ return <main className="auth"><header className="top"><Brand/><a className="link" href={admin?'/':'/admin'}>{admin?'← University portal':'Admin portal'} <ArrowRight size={15}/></a></header>
  <section className="auth-grid"><div className="intro"><span className="eyebrow"><i/> THE UNIVERSITY NETWORK</span><h1>Where your<br/><em>campus connects.</em></h1><p>A shared space for ideas, research, opportunity and the people shaping tomorrow.</p><div className="benefits"><div><Users/><span><b>One community</b><small>Students, professors and university staff together.</small></span></div><div><BookOpen/><span><b>Knowledge in motion</b><small>Share projects, research and campus updates.</small></span></div><div><ShieldCheck/><span><b>Trusted access</b><small>Role-aware accounts with university verification.</small></span></div></div></div>
  <div className="auth-card glass"><div className="eyebrow">{admin?'RESTRICTED ADMIN ACCESS':'WELCOME TO YOUR COMMUNITY'}</div><h2>{mode==='login'?'Sign in':'Create your account'}</h2><p>{admin?'Central authority workspace':'Your university network starts here'}</p>
  {!admin&&<div className="roles">{(['student','professor','staff'] as Role[]).map(r=><button className={role===r?'selected':''} onClick={()=>setRole(r)} key={r}>{r==='staff'?'Staff':r[0].toUpperCase()+r.slice(1)}</button>)}</div>}
