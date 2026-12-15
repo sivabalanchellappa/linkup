@@ -1,9 +1,8 @@
 # LINKUP branding
 
-The official project logo supplied by the project owner is stored at
-`client/public/linkup-logo.png`.
+The official LINKUP logo is stored as `linkup-logo.webp` in both frontend public directories:
 
-Use this exact image without recreating, recoloring, cropping, or replacing it.
-Reference it as `/linkup-logo.png` in the shared header, authentication screens,
-and dashboard navigation. Keep a dark navy background where needed to preserve
-the logo's intended contrast.
+- `client/public/linkup-logo.webp`
+- `admin-client/public/linkup-logo.webp`
+
+Both files use the same image asset. Reference it as `/linkup-logo.webp` in headers, authentication screens, dashboards, and browser favicons. Keep a dark navy background where needed to preserve the logo's intended contrast.
