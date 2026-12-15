@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Bell, BookOpen, BriefcaseBusiness, GraduationCap, Heart, Home, LayoutDashboard, LogOut, MessageCircle, Plus, Search, ShieldCheck, Users, UserRound, PlusSquare } from 'lucide-react';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const API = (import.meta.env.VITE_API_URL || 'https://linkup-api-ys40.onrender.com/api').replace(/\/+$/, '');
 type Role = 'student'|'professor'|'staff'|'admin';
 type User = { _id:string; fullName:string; role:Role; email?:string; registrationNumber?:string; department?:string; status?:string };
 type Post = { _id:string; body:string; category:string; likes:string[]; comments:any[]; author:{fullName:string;role:Role;department?:string}; createdAt:string; status?:string; imageUrl?:string };

@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {ArrowRight,Bell,GraduationCap,LayoutDashboard,LogOut,Search,ShieldCheck,Users,FileText,Activity} from 'lucide-react';
-const API=import.meta.env.VITE_API_URL||'http://localhost:4000/api';
+const API = (import.meta.env.VITE_API_URL || 'https://linkup-api-ys40.onrender.com/api').replace(/\/+$/, '');
 type User={_id:string;fullName:string;role:string;email?:string;registrationNumber?:string;department?:string;status?:string};
 type Post={_id:string;body:string;category:string;status?:string;author?:{fullName:string;role:string}};
 async function api(path:string,token?:string,init:RequestInit={}){const r=await fetch(API+path,{...init,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(init.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Request failed');return d;}
