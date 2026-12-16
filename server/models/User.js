@@ -11,11 +11,13 @@ const userSchema = new mongoose.Schema({
   yearOfStudy: { type: String, trim: true, maxlength: 30 },
   collegeName: { type: String, trim: true, maxlength: 150 },
   designation: { type: String, trim: true, maxlength: 100 },
-  avatarUrl: { type: String, trim: true, maxlength: 1000 },
+  avatarUrl: { type: String, trim: true, maxlength: 1000, default: '' },
+  bio: { type: String, trim: true, maxlength: 500, default: '' },
+  skills: [{ type: String, trim: true }],
   status: { type: String, enum: ['pending', 'active', 'suspended', 'rejected'], default: 'pending', index: true }
 }, { timestamps: true, strict: true });
 
 userSchema.index({ role: 1, status: 1, createdAt: -1 });
-userSchema.index({ fullName: 'text', email: 'text', registrationNumber: 'text' });
+userSchema.index({ fullName: 'text', department: 'text', collegeName: 'text' });
 
 export default mongoose.models.User || mongoose.model('User', userSchema);
