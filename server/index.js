@@ -29,8 +29,14 @@ app.use('/api/admin', adminRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
-  res.status(err.status || 500).json({ message: err.message || 'Unexpected server error' });
+  const status = err.code === 11000 ? 409 : (err.name === 'CastError' ? 400 : (err.status || 500));
+  const message = status >= 500 && process.env.NODE_ENV === 'production'
+    ? 'Unexpected server error'
+    : (err.message || 'Unexpected server error');
+  res.status(status).json({ message });
 });
+
+app.use((_req, res) => res.status(404).json({ message: 'API route not found.' }));
 
 try {
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is missing. Copy server/.env.example to server/.env.');
