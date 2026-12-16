@@ -10,3 +10,17 @@
 .brand{gap:11px}.brand img{width:38px!important;height:46px!important;object-fit:contain!important;border-radius:0!important;filter:drop-shadow(0 3px 10px #4de6d955)}
 .bar .brand img{width:34px!important;height:42px!important}
 @media(max-width:760px){.brand img{width:35px!important;height:43px!important}.bar .brand img{width:32px!important;height:39px!important}}
+
+.nav.selected{background:#8de6da17;color:#a5eee4}
+.mobile-admin-nav{display:none}
+@media(max-width:760px){
+ body{padding-bottom:78px}
+ .mobile-admin-nav{position:fixed;z-index:25;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-around;gap:2px;height:72px;padding:5px 5px max(5px,env(safe-area-inset-bottom));background:#08111ff2;border-top:1px solid #ffffff20;backdrop-filter:blur(20px)}
+ .mobile-admin-nav button{display:flex;flex:1;min-width:0;min-height:52px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:9px;background:transparent;color:#8d9cb2;font-size:9px}
+ .mobile-admin-nav button.active{background:#8de6da17;color:#a5eee4}
+ .mobile-admin-nav svg{width:20px;height:20px}
+ .bar .brand b{display:block}
+ .bar .brand img{width:34px!important;height:40px!important}
+ .moderation{align-items:flex-start;flex-direction:column}
+ .moderation .table-button{min-height:40px}
+}
