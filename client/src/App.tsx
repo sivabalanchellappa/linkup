@@ -96,7 +96,7 @@ function AdminPortal(){
  useEffect(()=>{if(token)refresh();},[token]);
  async function login(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();setBusy(true);setError('');
-  try{const d=await api('/auth/admin/login',undefined,{method:'POST',body:JSON.stringify({email,password})});localStorage.setItem('linkup_admin_token',d.token);setToken(d.token);setPassword('');}
+  try{const form=new FormData(e.currentTarget);const adminEmail=String(form.get('email')||'').trim();const d=await api('/auth/admin/login',undefined,{method:'POST',body:JSON.stringify({email:adminEmail,password})});localStorage.setItem('linkup_admin_token',d.token);setToken(d.token);setPassword('');}
   catch(e:any){setError(e.message);}finally{setBusy(false);}
  }
  async function updateUser(id:string,status:string){
