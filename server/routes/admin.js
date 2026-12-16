@@ -25,7 +25,7 @@ router.get('/users', async (req, res, next) => {
   try {
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
     const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 50));
-    const filter = {};
+    const filter = { role: { $ne: 'admin' } };
     if (['student', 'professor', 'staff'].includes(req.query.role)) filter.role = req.query.role;
     if (['pending', 'active', 'suspended', 'rejected'].includes(req.query.status)) filter.status = req.query.status;
     const [users, total] = await Promise.all([
