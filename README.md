@@ -25,7 +25,7 @@ The frontend is in `client/`; the API is in `server/` and listens on port 4000.
 This repository is a project foundation, not a production-ready university service. Before launch, configure a real MongoDB database, strong secrets, exact CORS origins, HTTPS, identity verification against university records, email verification/password recovery, admin MFA, backups, audit logs and privacy notices. Never commit `.env` or admin invite secrets.
 
 ## Branding
-The official LINKUP logo is stored at `client/public/linkup-logo.webp`; use `/linkup-logo.webp` consistently for the brand mark and favicon.
+The official LINKUP logo is stored as `linkup-logo.webp` in both `client/public/` and `admin-client/public/`; both copies use the same image asset for the brand mark and favicon.
 
 
 ## Production deployment checklist
@@ -41,7 +41,7 @@ The root `render.yaml` provisions the Node API from `server/`. Set these values 
 The Render health check is `/api/health`; it reports database connectivity and returns HTTP 503 when MongoDB is unavailable.
 
 ### Frontend
-Set `VITE_API_URL` in the frontend hosting provider to the Render API URL ending in `/api`, for example `https://your-api.onrender.com/api`. Redeploy the frontend after changing it. The user experience is served at `/` and the administrator portal at `/admin` on the same frontend deployment.
+Set `VITE_API_URL` in both Vercel projects to the Render API URL ending in `/api`, for example `https://your-api.onrender.com/api`. The user project root is `client/`; the separate admin project root is `admin-client/`. Redeploy both frontends after changing it. Deploy the user frontend from the `client/` directory as the `linkup-university-platform` Vercel project. Deploy the separate administrator frontend from `admin-client/` as the `linkup-university-admin` Vercel project. The admin portal is served at the root of its own domain; it is not a route on the user website.
 
 ### First administrator
 Create the first administrator once using `POST /api/auth/admin/signup` with the private `ADMIN_INVITE_CODE`. After that, first-admin registration is closed and administrators sign in at `/admin`.
