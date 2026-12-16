@@ -53,7 +53,7 @@ router.post('/login', async (req, res, next) => {
     const secret = password.parse(req.body.password);
     const identifier = z.string().min(3).max(180).parse(req.body.identifier).trim();
     const lookup = role === 'student' ? { registrationNumber: identifier.toUpperCase(), role } : { email: identifier.toLowerCase(), role };
-    const user = await User.findOne(lookup);
+    const user = await User.findOne(lookup).select('+passwordHash');
     if (!user || !(await bcrypt.compare(secret, user.passwordHash))) return res.status(401).json({ message: 'Invalid login details.' });
     if (user.status !== 'active') return res.status(403).json({ message: 'Your account is awaiting approval or is currently suspended.' });
     res.json({ token: issueToken(user), user: safeUser(user) });
@@ -75,7 +75,7 @@ router.post('/admin/signup', async (req, res, next) => {
 router.post('/admin/login', async (req, res, next) => {
   try {
     const data = z.object({ email, password }).parse(req.body);
-    const user = await User.findOne({ email: data.email, role: 'admin' });
+    const user = await User.findOne({ email: data.email, role: 'admin' }).select('+passwordHash');
     if (!user || !(await bcrypt.compare(data.password, user.passwordHash))) return res.status(401).json({ message: 'Invalid admin credentials.' });
     if (user.status !== 'active') return res.status(403).json({ message: 'This admin account is inactive.' });
     res.json({ token: issueToken(user), user: safeUser(user) });
