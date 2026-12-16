@@ -11,7 +11,7 @@
 
 ## Deploy the API to Render
 
-1. Open https://render.com/deploy?repo=https://github.com/sivabalanchellappa/linkup-university-platform and sign in to Render.
+1. Open https://render.com/deploy?repo=https://github.com/sivabalanchellappa/linkup and sign in to Render.
 2. Review the `linkup-api` service from the repository's `render.yaml` blueprint.
 3. Set `MONGODB_URI` to the Atlas connection string.
 4. Set `CLIENT_ORIGIN` to the exact comma-separated production origins for the LINKUP user and admin frontends (no trailing slash), for example `https://your-user-domain,https://your-admin-domain`.
