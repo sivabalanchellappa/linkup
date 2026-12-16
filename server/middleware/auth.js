@@ -9,7 +9,7 @@ export async function requireAuth(req, res, next) {
     if (scheme !== 'Bearer' || !token) return res.status(401).json({ message: 'Sign in to continue.' });
     const payload = jwt.verify(token, process.env.JWT_SECRET);
     if (!mongoose.isValidObjectId(payload.sub)) return res.status(401).json({ message: 'Invalid session. Please sign in again.' });
-    const user = await User.findById(payload.sub).select('+passwordHash');
+    const user = await User.findById(payload.sub);
     if (!user || user.status !== 'active') return res.status(401).json({ message: 'Your session is no longer active. Please sign in again.' });
     req.user = user;
     next();
