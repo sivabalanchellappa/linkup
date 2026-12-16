@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
   email: { type: String, trim: true, lowercase: true, maxlength: 180, sparse: true, unique: true },
   registrationNumber: { type: String, trim: true, uppercase: true, maxlength: 40, sparse: true, unique: true },
   role: { type: String, enum: ['student', 'professor', 'staff', 'admin'], required: true, index: true },
-  passwordHash: { type: String, required: true, select: false },
+  passwordHash: { type: String, required: true },
   department: { type: String, trim: true, maxlength: 100 },
   degree: { type: String, trim: true, maxlength: 100 },
   yearOfStudy: { type: String, trim: true, maxlength: 30 },
