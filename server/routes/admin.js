@@ -10,14 +10,18 @@ router.use(requireAuth, requireAdmin);
 
 router.get('/stats', async (_req, res, next) => {
   try {
-    const [users, pendingUsers, activeUsers, posts, pendingPosts] = await Promise.all([
+    const [users, pendingUsers, activeUsers, suspendedUsers, students, professors, staff, posts, pendingPosts] = await Promise.all([
       User.countDocuments({ role: { $ne: 'admin' } }),
       User.countDocuments({ role: { $ne: 'admin' }, status: 'pending' }),
       User.countDocuments({ role: { $ne: 'admin' }, status: 'active' }),
+      User.countDocuments({ role: { $ne: 'admin' }, status: 'suspended' }),
+      User.countDocuments({ role: 'student' }),
+      User.countDocuments({ role: 'professor' }),
+      User.countDocuments({ role: 'staff' }),
       Post.countDocuments({ status: 'published' }),
       Post.countDocuments({ status: 'hidden' })
     ]);
-    res.json({ stats: { users, pendingUsers, activeUsers, posts, pendingPosts } });
+    res.json({ stats: { users, pendingUsers, activeUsers, suspendedUsers, students, professors, staff, posts, pendingPosts } });
   } catch (error) { next(error); }
 });
 
