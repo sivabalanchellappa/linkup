@@ -10,6 +10,7 @@ import adminRoutes from './routes/admin.js';
 
 const app = express();
 const PORT = process.env.PORT || 4000;
+app.set('trust proxy', 1);
 
 app.use(helmet());
 const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173,http://localhost:5174')
@@ -17,7 +18,11 @@ const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173,http
 app.use(cors({ origin: allowedOrigins, credentials: false }));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 40, standardHeaders: true, legacyHeaders: false }));
-app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'LINKUP API' }));
+app.get('/api/health', (_req, res) => {
+  const database = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
+  const healthy = database === 'connected';
+  res.status(healthy ? 200 : 503).json({ status: healthy ? 'ok' : 'degraded', service: 'LINKUP API', database, timestamp: new Date().toISOString() });
+});
 app.use('/api/auth', authRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/admin', adminRoutes);
