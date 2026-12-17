@@ -13,8 +13,12 @@ const PORT = process.env.PORT || 4000;
 app.set('trust proxy', 1);
 
 app.use(helmet());
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173,http://localhost:5174')
-  .split(',').map(origin => origin.trim()).filter(Boolean);
+const allowedOrigins = [...new Set([
+  ...(process.env.CLIENT_ORIGIN || 'http://localhost:5173,http://localhost:5174').split(',').map(origin => origin.trim()),
+  'https://linkup-university-admin-sivabalanchellappa.vercel.app',
+  'https://linkup-university-admin-g7xmol8cn-sivabalanchellappa.vercel.app',
+  'https://linkup-university-platform.vercel.app'
+].filter(Boolean))];
 app.use(cors({ origin: allowedOrigins, credentials: false }));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 40, standardHeaders: true, legacyHeaders: false }));
